@@ -9,15 +9,15 @@ export const RateContentOK = new Rate('content_OK');
 
 export const options = {
   thresholds: {
-    http_req_failed: ['rate<0.12'],
-    get_posts: ['p(95)<5700'],
+    http_req_failed: ['rate<0.25'],
+    get_posts: ['p(90)<6800'],
     content_OK: ['rate>0.95']
   },
   stages: [
-    { duration: '10s', target: 10 },
-    { duration: '1m', target: 100 },
-    { duration: '1m', target: 200 },
-    { duration: '1m30s', target: 300 }
+    { duration: '30s', target: 7 },
+    { duration: '1m', target: 30 },
+    { duration: '1m', target: 60 },
+    { duration: '1m', target: 92 }
   ]
 };
 

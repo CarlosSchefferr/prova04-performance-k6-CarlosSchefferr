@@ -28,23 +28,24 @@
 
 ## Cenário de carga
 
-O teste fica em `src/tests/Tests.spec.js`. Cada usuário virtual (VU) faz `GET /posts` em loop e o k6 sobe a quantidade de VUs aos poucos, até 300, em cerca de 3 minutos e meio.
+O teste fica em `src/tests/Tests.spec.js`. Cada usuário virtual (VU) faz `GET /posts` em loop e o k6 começa com 7 VUs e sobe aos poucos até 92, em 3 minutos e meio no total.
 
 ### Stages
 
 | Etapa | Duração | VUs ao final |
 |-------|---------|--------------|
-| 1 | `10s` | 10 |
-| 2 | `1m` | 100 |
-| 3 | `1m` | 200 |
-| 4 | `1m30s` | 300 |
+| 1 | `30s` | 7 |
+| 2 | `1m` | 30 |
+| 3 | `1m` | 60 |
+| 4 | `1m` | 92 |
+| **Total** | **3m30s** | **máximo de 92** |
 
 ### Thresholds
 
 | Métrica | Threshold | O que mede |
 |---------|-----------|------------|
-| `http_req_failed` | `rate<0.12` | Taxa de requisições com falha (erro de rede ou status fora de 2xx/3xx). Precisa ficar abaixo de 12% |
-| `get_posts` | `p(95)<5700` | `Trend` com o tempo total de cada `GET /posts`. 95% das requisições precisam responder em menos de 5700 ms |
+| `http_req_failed` | `rate<0.25` | Taxa de requisições com falha (erro de rede ou status fora de 2xx/3xx). Precisa ficar abaixo de 25% |
+| `get_posts` | `p(90)<6800` | `Trend` com o tempo total de cada `GET /posts`. 90% das requisições precisam responder em menos de 6800 ms |
 | `content_OK` | `rate>0.95` | `Rate` que registra se o status foi `200`. Mais de 95% das respostas precisam ser `200` |
 
 Além dos thresholds, o check `GET Posts - Status 200` aparece no resumo com a quantidade de respostas que passaram e falharam.
